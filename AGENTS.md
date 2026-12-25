@@ -47,5 +47,9 @@ tokens and what gets styled.
 
 ## Consumers
 
-- `../mlitwin.github.io` and `../cafe-tortue` (public site and `tools/`).
-  Both still load Pico; migrating them is the next phase.
+- `../mlitwin.github.io` (antoninus.org) uses it, installed from a tag.
+- `../cafe-tortue` (public site and `tools/`) still loads Pico; it's next.
+- The `simple-css` skill in `../coding-configuration/ai/claude/skills/`
+  tells agents how sites install, theme and extend this library, and how to
+  migrate off Pico. Update it when tokens, conventions or the install route
+  change.
