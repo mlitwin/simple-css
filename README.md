@@ -22,7 +22,7 @@ it from a CDN at runtime.
 from GitHub:
 
 ```sh
-npm install --save-dev github:mlitwin/simple-css#v0.1.1
+npm install --save-dev github:mlitwin/simple-css#v0.1.2
 ```
 
 The file is then at `node_modules/simple-css/simple.css`
@@ -32,7 +32,7 @@ build step.
 **Without npm**, download the tagged file into the site and commit it:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/mlitwin/simple-css/v0.1.1/simple.css -o css/simple.css
+curl -fsSL https://raw.githubusercontent.com/mlitwin/simple-css/v0.1.2/simple.css -o css/simple.css
 ```
 
 To upgrade, change the tag and repeat. Releases are listed at

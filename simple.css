@@ -1,5 +1,5 @@
 /*!
- * simple.css v0.1.1 — MIT
+ * simple.css v0.1.2 — MIT
  * Base styles for plain HTML, themed by --theme-* custom properties.
  * Everything is in @layer simple, so any unlayered site CSS wins without
  * matching selectors or using !important. See README.md for the token list.
@@ -160,6 +160,22 @@
 
   :where(ol, ul) :where(li) {
     margin-block-end: calc(var(--theme-space) * 0.25);
+  }
+
+  /* A term is set like a small heading; its definitions sit indented under
+     it, and each new term gets a little room above. */
+  :where(dt) {
+    color: var(--theme-heading);
+    font-weight: 700;
+  }
+
+  :where(dd) {
+    margin: 0 0 calc(var(--theme-space) * 0.25);
+    padding-inline-start: var(--theme-space);
+  }
+
+  :where(dd + dt) {
+    margin-block-start: calc(var(--theme-space) * 0.5);
   }
 
   :where(dl, ol, ul) :where(dl, ol, ul) {
