@@ -1,0 +1,12 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "custom-property-pattern": [
+      "^(theme-[a-z0-9-]+|_[a-z0-9-]+)$",
+      { "message": "Public tokens are --theme-*, private helpers are --_*" }
+    ],
+    "keyframes-name-pattern": "^theme-[a-z0-9-]+$",
+    "declaration-block-single-line-max-declarations": 3,
+    "no-descending-specificity": null
+  }
+}

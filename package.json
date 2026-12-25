@@ -1,0 +1,24 @@
+{
+  "name": "simple-css",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Base styles for plain HTML, themed by --theme-* custom properties.",
+  "license": "MIT",
+  "repository": "github:mlitwin/simple-css",
+  "homepage": "https://antoninus.org/simple-css/",
+  "style": "simple.css",
+  "exports": {
+    ".": "./simple.css",
+    "./simple.css": "./simple.css"
+  },
+  "files": [
+    "simple.css"
+  ],
+  "scripts": {
+    "check": "stylelint simple.css"
+  },
+  "devDependencies": {
+    "stylelint": "^16.0.0",
+    "stylelint-config-standard": "^38.0.0"
+  }
+}

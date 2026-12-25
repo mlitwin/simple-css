@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>simple.css — every element in scope</title>
+  <link rel="stylesheet" href="simple.css">
+  <style>
+    /* Demo-only CSS, unlayered like a site's own: it wins over simple.css. */
+    .swatches { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; }
+    .swatches li {
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--theme-border);
+      border-radius: var(--theme-radius);
+      font-size: 0.8rem;
+    }
+    .swatches li::before {
+      content: "";
+      display: inline-block;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: 0.5em;
+      border-radius: 50%;
+      background: var(--swatch);
+      vertical-align: -0.125em;
+    }
+    .theme-picker { margin-block-end: 0; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="./">simple.css</a></strong></li></ul>
+      <ul>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#forms" aria-current="page">Forms</a></li>
+        <li>
+          <details class="dropdown">
+            <summary>More</summary>
+            <ul>
+              <li><a href="#components">Components</a></li>
+              <li><a href="#tables">Tables</a></li>
+              <li><a href="#tokens">Tokens</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>simple.css</h1>
+    <p>Every element and component the library styles, in one page. Switch the
+      scheme to check both palettes.</p>
+
+    <fieldset role="group" class="theme-picker" aria-label="Colour scheme">
+      <button type="button" class="outline secondary" data-set-theme="auto">Auto</button>
+      <button type="button" class="outline secondary" data-set-theme="light">Light</button>
+      <button type="button" class="outline secondary" data-set-theme="dark">Dark</button>
+    </fieldset>
+
+    <h2 id="tokens">Colour tokens</h2>
+    <ul class="swatches">
+      <li style="--swatch: var(--theme-bg)">bg</li>
+      <li style="--swatch: var(--theme-text)">text</li>
+      <li style="--swatch: var(--theme-muted)">muted</li>
+      <li style="--swatch: var(--theme-border)">border</li>
+      <li style="--swatch: var(--theme-surface)">surface</li>
+      <li style="--swatch: var(--theme-control-border)">control-border</li>
+      <li style="--swatch: var(--theme-primary)">primary</li>
+      <li style="--swatch: var(--theme-primary-hover)">primary-hover</li>
+      <li style="--swatch: var(--theme-secondary)">secondary</li>
+      <li style="--swatch: var(--theme-danger)">danger</li>
+      <li style="--swatch: var(--theme-success)">success</li>
+      <li style="--swatch: var(--theme-warning)">warning</li>
+    </ul>
+
+    <h2 id="typography">Typography</h2>
+    <p>Body text with a <a href="#typography">link</a>, <strong>strong</strong>,
+      <em>emphasis</em>, <small>small</small>, <mark>mark</mark>,
+      <abbr title="Cascading Style Sheets">CSS</abbr>, <ins>inserted</ins>,
+      <del>deleted</del>, x<sup>2</sup>, H<sub>2</sub>O, <code>inline code</code>
+      and <kbd>⌘ K</kbd>.</p>
+
+    <h3>Heading 3</h3>
+    <p>A paragraph after a heading.</p>
+    <h4>Heading 4</h4>
+    <h5>Heading 5</h5>
+    <h6>Heading 6</h6>
+
+    <ul>
+      <li>Unordered item</li>
+      <li>Another, with a nested list
+        <ol>
+          <li>Ordered child</li>
+          <li>Second child</li>
+        </ol>
+      </li>
+    </ul>
+
+    <dl>
+      <dt>Term</dt>
+      <dd>Definition.</dd>
+    </dl>
+
+    <blockquote>
+      A blockquote, set off by its start border.
+      <footer>— Someone, <cite>Somewhere</cite></footer>
+    </blockquote>
+
+    <pre><code>function hello() {
+  return "pre > code scrolls horizontally when a line is too long for the column, like this one does";
+}</code></pre>
+
+    <figure>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='200'%3E%3Crect width='640' height='200' fill='%23888' fill-opacity='.25'/%3E%3C/svg%3E" alt="Placeholder grey rectangle" width="640" height="200">
+      <figcaption>A figure caption, in the muted colour.</figcaption>
+    </figure>
+
+    <hr>
+
+    <h2 id="tables">Tables</h2>
+    <table>
+      <thead>
+        <tr><th>Recording</th><th>Year</th><th>Medium</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Aria</td><td>1904</td><td>Cylinder</td></tr>
+        <tr><td>Nocturne</td><td>1912</td><td>Disc</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Total</td><td colspan="2">2</td></tr>
+      </tfoot>
+    </table>
+
+    <h2 id="forms">Forms</h2>
+    <form action="#" method="get">
+      <label for="name">Name</label>
+      <input id="name" name="name" placeholder="Placeholder text" autocomplete="name">
+
+      <label for="email">Email (invalid)</label>
+      <input id="email" name="email" type="email" value="not-an-email" aria-invalid="true">
+
+      <label for="search">Search</label>
+      <input id="search" name="q" type="search" placeholder="Search…">
+
+      <label for="choice">Select</label>
+      <select id="choice" name="choice">
+        <option>One</option>
+        <option>Two</option>
+      </select>
+
+      <label for="notes">Textarea</label>
+      <textarea id="notes" name="notes" rows="3"></textarea>
+
+      <fieldset>
+        <legend>Checkboxes and radios</legend>
+        <label><input type="checkbox" name="a" checked> Checked</label>
+        <label><input type="checkbox" name="b"> Unchecked</label>
+        <label><input type="radio" name="r" checked> Radio one</label>
+        <label><input type="radio" name="r"> Radio two</label>
+      </fieldset>
+
+      <label for="range">Range</label>
+      <input id="range" name="range" type="range">
+
+      <label for="disabled">Disabled</label>
+      <input id="disabled" name="disabled" disabled value="Can't edit">
+
+      <label for="file">File</label>
+      <input id="file" name="file" type="file">
+
+      <p>
+        <button type="submit">Primary</button>
+        <button type="button" class="secondary">Secondary</button>
+        <button type="button" class="outline">Outline</button>
+        <button type="button" class="outline secondary">Outline secondary</button>
+        <button type="button" disabled>Disabled</button>
+        <button type="button" aria-busy="true">Saving</button>
+      </p>
+
+      <h3>role="group"</h3>
+      <fieldset role="group">
+        <input name="password" type="password" placeholder="Password" autocomplete="current-password">
+        <input type="submit" value="Sign in">
+      </fieldset>
+      <div role="group">
+        <input name="filter" type="search" placeholder="Filter…">
+        <button type="button" class="secondary">Refresh</button>
+      </div>
+    </form>
+
+    <h2 id="components">Components</h2>
+
+    <article>
+      <header>Article header</header>
+      <p>An <code>&lt;article&gt;</code> is a card: padding, rounded corners and a
+        shadow, with optional header and footer bands.</p>
+      <footer><small>Article footer</small></footer>
+    </article>
+
+    <article>
+      <h3>A card without header or footer</h3>
+      <p>Just content.</p>
+    </article>
+
+    <details>
+      <summary>Plain details</summary>
+      <p>Disclosed content.</p>
+    </details>
+
+    <details class="dropdown">
+      <summary>Dropdown outside a nav</summary>
+      <ul>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#tables">Tables</a></li>
+      </ul>
+    </details>
+
+    <p><button type="button" class="secondary" data-open="demo-dialog">Open dialog</button></p>
+
+    <p aria-busy="true">Loading text with a spinner</p>
+
+    <table aria-busy="true">
+      <thead><tr><th>Busy table</th><th></th></tr></thead>
+      <tbody><tr><td>Row</td><td>Row</td></tr></tbody>
+    </table>
+  </main>
+
+  <dialog id="demo-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+    <article>
+      <header>
+        <button type="button" rel="prev" aria-label="Close" data-close></button>
+        <p id="demo-dialog-title"><strong>Delete image?</strong></p>
+      </header>
+      <p><code>2026/08/turtle.jpg</code> will be removed.</p>
+      <footer>
+        <button type="button" class="secondary" data-close autofocus>Cancel</button>
+        <button type="button" data-close>Delete</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <footer class="container">
+    <small>simple.css demo page.</small>
+  </footer>
+
+  <script>
+    // Demo controls only; simple.css needs no JavaScript.
+    for (const button of document.querySelectorAll("[data-set-theme]")) {
+      button.addEventListener("click", () => {
+        document.documentElement.dataset.theme = button.dataset.setTheme;
+      });
+    }
+    for (const button of document.querySelectorAll("[data-open]")) {
+      button.addEventListener("click", () => document.getElementById(button.dataset.open).showModal());
+    }
+    for (const button of document.querySelectorAll("dialog [data-close]")) {
+      button.addEventListener("click", () => button.closest("dialog").close());
+    }
+  </script>
+</body>
+</html>
