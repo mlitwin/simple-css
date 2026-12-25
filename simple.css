@@ -1,5 +1,5 @@
 /*!
- * simple.css v0.1.0 — MIT
+ * simple.css v0.1.1 — MIT
  * Base styles for plain HTML, themed by --theme-* custom properties.
  * Everything is in @layer simple, so any unlayered site CSS wins without
  * matching selectors or using !important. See README.md for the token list.
@@ -37,10 +37,16 @@
     --theme-surface: color-mix(in oklab, var(--theme-text) 4%, var(--theme-bg));
     --theme-control-border: color-mix(in oklab, var(--theme-text) 25%, var(--theme-bg));
     --theme-mark-bg: color-mix(in oklab, var(--theme-warning) 30%, var(--theme-bg));
+
+    /* Pico's soft, wide card shadow: no visible edge, just depth. */
     --theme-shadow:
-      0 0.125rem 0.5rem color-mix(in oklab, var(--theme-shadow-color) 10%, transparent),
-      0 0.5rem 2rem color-mix(in oklab, var(--theme-shadow-color) 8%, transparent),
-      0 0 0 var(--theme-border-width) var(--theme-border);
+      0.0145rem 0.029rem 0.174rem color-mix(in oklab, var(--theme-shadow-color) 1.7%, transparent),
+      0.0335rem 0.067rem 0.402rem color-mix(in oklab, var(--theme-shadow-color) 2.4%, transparent),
+      0.0625rem 0.125rem 0.75rem color-mix(in oklab, var(--theme-shadow-color) 3%, transparent),
+      0.1125rem 0.225rem 1.35rem color-mix(in oklab, var(--theme-shadow-color) 3.6%, transparent),
+      0.2085rem 0.417rem 2.502rem color-mix(in oklab, var(--theme-shadow-color) 4.3%, transparent),
+      0.5rem 1rem 6rem color-mix(in oklab, var(--theme-shadow-color) 6%, transparent),
+      0 0 0 0.0625rem color-mix(in oklab, var(--theme-shadow-color) 1.5%, transparent);
 
     /* Type */
     --theme-font-family:
@@ -50,8 +56,9 @@
       ui-monospace, sfmono-regular, "SF Mono", menlo, consolas,
       "Liberation Mono", monospace;
 
-    /* Grows from 100% on phones to 131.25% on wide screens (Pico's steps). */
-    --theme-font-size: clamp(100%, 0.8125rem + 0.52vw, 131.25%);
+    /* Grows from 100% on phones to 131.25% on wide screens, matching Pico
+       (125%, 20px) at a 1280px viewport. */
+    --theme-font-size: clamp(100%, 0.75rem + 0.625vw, 131.25%);
     --theme-line-height: 1.5;
 
     /* Spacing and shape */
